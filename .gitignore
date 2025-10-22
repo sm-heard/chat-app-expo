@@ -41,3 +41,10 @@ app-example
 # generated native folders
 /ios
 /android
+
+# Firebase
+GoogleService-Info.plist
+google-services.json
+
+MessageAI.md
+

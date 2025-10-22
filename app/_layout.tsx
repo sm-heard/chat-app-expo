@@ -1,24 +1,30 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
-import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import 'react-native-reanimated';
+import { Stack } from 'expo-router'
+import React from 'react'
+import * as Notifications from 'expo-notifications'
+import { AuthProvider, useAuth } from '../src/providers/AuthProvider'
+import { usePresence } from '../src/hooks/usePresence'
+import { useRegisterPushToken } from '../src/hooks/useRegisterPushToken'
 
-import { useColorScheme } from '@/hooks/use-color-scheme';
+Notifications.setNotificationHandler({
+  handleNotification: async () => ({
+    shouldShowAlert: true,
+    shouldPlaySound: false,
+    shouldSetBadge: false,
+  }),
+})
 
-export const unstable_settings = {
-  anchor: '(tabs)',
-};
+function SessionEffects() {
+  const { user } = useAuth()
+  usePresence(user)
+  useRegisterPushToken(user)
+  return null
+}
 
 export default function RootLayout() {
-  const colorScheme = useColorScheme();
-
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
-      </Stack>
-      <StatusBar style="auto" />
-    </ThemeProvider>
-  );
+    <AuthProvider>
+      <SessionEffects />
+      <Stack screenOptions={{ headerShown: false }} />
+    </AuthProvider>
+  )
 }

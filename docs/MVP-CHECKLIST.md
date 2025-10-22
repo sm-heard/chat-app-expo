@@ -1,0 +1,22 @@
+# MVP Checklist
+
+- [ ] Create Firebase project and iOS app in Firebase console
+- [ ] Enable Firebase Auth (Google provider)
+- [ ] Add iOS reversed client ID / URL scheme (Google) in app config
+- [ ] Set Firestore and Realtime Database (RTDB) in production mode then tighten rules
+- [ ] Configure Cloud Functions (Node 20) and service account
+- [ ] EAS: Configure Apple Team, bundle identifier, and Dev Client build profile
+- [ ] Install dependencies: RNFirebase (app, auth, firestore, database), expo-notifications, expo-auth-session, @legendapp/list, react-native-gifted-chat
+- [ ] Implement Auth screen with Google Sign-In → Firebase credential
+- [ ] Create/merge user document on first login
+- [ ] Conversations list using FlashList/FlatList (real-time snapshot listener)
+- [ ] New chat flow (direct + group) creating conversations with membersHash and profiles
+- [ ] Create direct/group conversations (fixed groups OK)
+- [ ] Chat thread: send/receive messages with optimistic UI and ordering by serverTimestamp
+- [ ] Read receipts: reads/{uid}.lastReadAt and message read status
+- [ ] Presence: RTDB /status with onDisconnect; show online/last seen
+- [ ] Push: store expoPushToken; Cloud Function posts to Expo Push API on new message
+- [ ] Firestore & RTDB security rules applied
+- [ ] Offline verification: airplane mode send, force-quit resume, no duplicates
+- [ ] Foreground push verification
+- [ ] README updates and final manual test pass
